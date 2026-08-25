@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HemoTrack — Dashboard HD</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">+</div>
+      <div><b>HemoTrack</b><span>HD Management</span></div>
+    </div>
+
+    <nav>
+      <p class="nav-label">MENU UTAMA</p>
+      <button class="nav-item active"><span>▦</span> Dashboard</button>
+      <button class="nav-item"><span>◷</span> Jadwal HD</button>
+      <button class="nav-item"><span>▣</span> Mesin HD</button>
+      <button class="nav-item"><span>♢</span> Monitoring</button>
+      <p class="nav-label">LAINNYA</p>
+      <button class="nav-item"><span>⚙</span> Pengaturan</button>
+      <button class="nav-item"><span>?</span> Bantuan</button>
+    </nav>
+
+    <div class="side-bottom">
+      <div class="support-card">
+        <span class="support-icon">i</span>
+        <div><b>Data sintetis</b><small>Prototype praktikum</small></div>
+      </div>
+      <div class="profile"><div class="avatar">HD</div><div><b>Petugas Unit HD</b><small>Monitoring aktif</small></div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="crumb">UNIT HEMODIALISIS / <b>DASHBOARD</b></p>
+        <h1>Selamat datang di HemoTrack</h1>
+        <p class="sub">Pantau jadwal, kapasitas mesin, dan status pelayanan dalam satu tampilan.</p>
+      </div>
+      <div class="top-actions">
+        <div class="today"><span>Hari ini</span><b id="date"></b></div>
+        <button class="icon-btn">⌕</button>
+        <button class="user-btn">HD</button>
+      </div>
+    </header>
+
+    <section class="hero-card">
+      <div>
+        <span class="hero-kicker">MONITORING LAYANAN HARIAN</span>
+        <h2>Jadwal HD lebih mudah dipantau.</h2>
+        <p>Gunakan ringkasan status dan peringatan untuk membantu petugas melihat kondisi layanan dengan cepat.</p>
+      </div>
+      <div class="hero-illustration">
+        <div class="ring ring-a"></div><div class="ring ring-b"></div>
+        <div class="monitor"><div class="monitor-screen"><span>HD</span><i></i><i></i><i></i></div></div>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <article class="metric"><div class="metric-icon blue">◷</div><span>Total jadwal</span><strong id="total">0</strong><small>hari ini</small></article>
+      <article class="metric"><div class="metric-icon green">✓</div><span>Selesai</span><strong id="done">0</strong><small>layanan tuntas</small></article>
+      <article class="metric"><div class="metric-icon teal">◉</div><span>Berlangsung</span><strong id="ongoing">0</strong><small>sedang HD</small></article>
+      <article class="metric"><div class="metric-icon yellow">!</div><span>Perlu perhatian</span><strong id="attention">0</strong><small>terlambat / menunggu</small></article>
+    </section>
+
+    <section class="content-grid">
+      <div class="main-panel">
+        <div class="panel-head">
+          <div><span class="section-tag">SCHEDULE</span><h2>Jadwal hemodialisis</h2></div>
+          <button id="reset" class="outline-btn">Reset filter</button>
+        </div>
+
+        <div class="quick-filter">
+          <button class="quick active" data-session="Semua">Semua</button>
+          <button class="quick" data-session="Pagi">Pagi</button>
+          <button class="quick" data-session="Siang">Siang</button>
+        </div>
+
+        <div class="filters">
+          <div><label>Status</label><select id="status"><option>Semua</option><option>Selesai</option><option>Berlangsung</option><option>Terlambat</option><option>Menunggu</option><option>Terjadwal</option><option>Batal</option></select></div>
+          <div><label>Mesin</label><select id="machine"><option>Semua</option></select></div>
+          <div class="search"><label>Cari kode pasien</label><input id="search" placeholder="Cari HD-P..."></div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Kode pasien</th><th>Sesi</th><th>Mesin</th><th>Mulai</th><th>Estimasi selesai</th><th>Status</th><th>Catatan</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="right-column">
+        <div class="side-panel">
+          <div class="panel-head small"><div><span class="section-tag">LIVE STATUS</span><h2>Status mesin</h2></div><span class="live">● Live</span></div>
+          <div id="machines"></div>
+        </div>
+
+        <div class="side-panel warning-panel">
+          <div class="panel-head small"><div><span class="section-tag">EARLY WARNING</span><h2>Perhatian</h2></div></div>
+          <div id="warnings"></div>
+        </div>
+
+        <div class="side-panel">
+          <div class="panel-head small"><div><span class="section-tag">DISTRIBUSI</span><h2>Sesi pelayanan</h2></div></div>
+          <div class="donut-wrap"><div class="donut"><div><b id="pagiPct">0%</b><span>Pagi</span></div></div><div class="legend"><span><i class="dot teal"></i>Pagi <b id="pagiN">0</b></span><span><i class="dot blue"></i>Siang <b id="siangN">0</b></span></div></div>
+        </div>
+      </aside>
+    </section>
+
+    <footer>HemoTrack • Prototype dashboard manajemen layanan hemodialisis • <b>Data sintetis</b></footer>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
